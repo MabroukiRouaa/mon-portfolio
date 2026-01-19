@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="C:\Users\MSI\Documents\portoflio 2025\css/style.css">
+  <title>Contact</title>
+  <!-- <style>
+    form {
+      margin-left: 10px;
+      margin-right: 10px;
+            background-color: #111;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+  </style> -->
+</head>
+<body>
+      <nav>
+        <h1 class="logo"> <span id="hightlight">Roaa</span>Abdulaziz</h1>
+        <ul>
+            <li><a href="file:///C:/Users/MSI/Documents/portoflio%202025/index.html">Accueil</a></li>
+            <li><a href="parcours.html">Parcours</a></li>
+            <li><a href="compétences.html">Compétences</a></li>
+            <li><a href="stage.html">Stages</a></li>
+            <li><a href="passions.html">Passions</a></li>
+            <li><a href="quizz.html">Quiz</a></li>
+            <li> <a class="contact" href="contact.html">Contact</a></li>
+            
+        </ul>
+    </nav>
+    <h1 class="tit">Contactez-moi</h1>
+    <form  class="cont" action="mailto:rouaamabrouki37.com" method="post" enctype="text/plain">
+        <label for="nom">Nom :</label>
+        <input  class="inp_con" type="text" id="nom" name="nom" placeholder="Votre nom" required>
+        
+        <label for="email">Email :</label>
+        <input class="inp_con" type="email" id="email" placeholder="votre@email.com" name="email" required>
+        
+        <label for="message">Message :</label>
+        <textarea id="message" name="message" placeholder="Tapez votre message!" rows="5" required></textarea>
+        
+        <button type="submit" >Envoyer</button>
+    </form>
+<footer>
+    <div class="footer-conteneur">
+    <div class="social_icons">
+      <a href="https://www.facebook.com/roaa.muhammad.357084" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://www.instagram.com/roaa_al_akhedhar?igsh=MWZreGI4MTM4bXhsMg%3D%3D" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://x.com/Roaaabdelaziz24" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+      <a href="https://www.linkedin.com/in/rouaa-abdelaziz-mabrouki/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://wa.me/27055011" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+    <div class="footer_dessous">
+      <p>Copyright &copy;2025. Designed by <span class="hightlight">ROAA Abdulaziz</span> </p>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelector('.cont').addEventListener('submit', function(event) {
+    
+    const nom = document.getElementById('nom').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    let valid = true;
+    let errorMsg = "";
+
+    
+    if (nom.length < 2) {
+        errorMsg += "Le nom doit contenir au moins 2 caractères.";
+        valid = false;
+    }
+
+    
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        errorMsg += "Veuillez entrer une adresse email valide.";
+        valid = false;
+    }
+
+    if (message.length < 10) {
+        errorMsg += "- Le message doit contenir au moins 10 caractères.\n";
+        valid = false;
+    }
+
+
+    if (!valid) {
+        event.preventDefault(); 
+        alert("Erreur dans le formulaire " + errorMsg);
+    } else {
+        alert("Validation réussie !");
+    }
+});
+</script>
+</body>
+</html>
